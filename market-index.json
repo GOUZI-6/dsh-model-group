@@ -57,10 +57,10 @@
           "source": {
             "type": "git",
             "url": "https://github.com/GOUZI-6/dsh-model-group.git",
-            "commit": "553e4b80ed7a0398e30c57312057d95faf7babd0"
+            "commit": "14a4157bf81249bfcadb31146bfbb75200782059"
           },
           "engines": {
-            "dsh": ">=0.2.2"
+            "dsh": ">=0.2.2-0"
           }
         }
       ]
