@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "title": {
+    "zh": "GOUZI 的 DSH 插件索引",
+    "en": "GOUZI's DSH plugin index"
+  },
+  "description": {
+    "zh": "个人维护的 DSH 插件合集，目前收录模型来源选择插件。",
+    "en": "A personally maintained collection of DSH plugins; currently ships the model-source picker."
+  },
+  "metadata": {
+    "categories": {
+      "model": {
+        "title": {
+          "zh": "模型与对话",
+          "en": "Models & chat"
+        }
+      }
+    },
+    "labels": {},
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "dsh-model_group",
+      "title": {
+        "zh": "模型来源",
+        "en": "Model sources"
+      },
+      "description": {
+        "zh": "按接入来源分组浏览当前可切换的模型：第一层只列来源，点击以抽屉展开该来源下的模型，选中即切换当前会话；入口在官方模型选择菜单内。",
+        "en": "Browse switchable models grouped by access source: the first level lists sources only, clicking one opens a drawer with its models, and picking a model switches the current session instantly. The entry lives inside the shipped model menu."
+      },
+      "icon": "https://raw.githubusercontent.com/GOUZI-6/dsh-model-group/main/icon.svg",
+      "author": "GOUZI-6",
+      "homepage": "https://github.com/GOUZI-6/dsh-model-group#readme",
+      "repository": {
+        "url": "https://github.com/GOUZI-6/dsh-model-group"
+      },
+      "metadata": {
+        "category": "model",
+        "keywords": [
+          "deepseek-harness",
+          "dsh",
+          "dsh-bundle",
+          "dsh-plugin",
+          "model-picker",
+          "model-source"
+        ],
+        "labels": [],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "2.0.0",
+          "publishTimestamp": 1796092536,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/GOUZI-6/dsh-model-group.git",
+            "commit": "553e4b80ed7a0398e30c57312057d95faf7babd0"
+          },
+          "engines": {
+            "dsh": ">=0.2.2"
+          }
+        }
+      ]
+    }
+  ]
+}
