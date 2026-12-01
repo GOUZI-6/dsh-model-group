@@ -1,0 +1,57 @@
+{
+  "name": "dsh-model_group",
+  "version": "2.0.0",
+  "description": "按接入来源分组浏览模型，选中即切换当前会话，并已并入官方模型选择菜单 / Group switchable models by access source and switch the session model on pick, integrated into the shipped model menu",
+  "license": "MIT",
+  "author": "GOUZI-6",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GOUZI-6/dsh-model-group.git"
+  },
+  "homepage": "https://github.com/GOUZI-6/dsh-model-group#readme",
+  "bugs": "https://github.com/GOUZI-6/dsh-model-group/issues",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-bundle",
+    "dsh-plugin",
+    "model-picker",
+    "model-source"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/zh.json",
+    "locale/en.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
