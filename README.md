@@ -91,3 +91,26 @@ https://raw.githubusercontent.com/GOUZI-6/dsh-model-group/main/market-index.json
 | `icon.svg` | 插件图标 |
 | `docs/DETAIL.md` | 实现细节、API 依据、边界 |
 | `docs/CLASSIFICATION.md` | 本机真实采集的「来源 → 模型」分类清单 |
+| `scripts/push-via-api.mjs` | 维护者工具：经 GitHub Contents API 推送提交（本机 git 直连不可用时的替代方案） |
+
+## 维护者：发布新版本
+
+1. 改动代码后把 `package.json` 的 `version` 升一级，本地提交。
+2. 取该提交的 SHA（`git rev-parse HEAD`），更新 `market-index.json`：
+   - `versions` 里新增（或替换为）新版本条目：`version`、`publishTimestamp`（Unix 秒）、`source.commit`（新 SHA）。
+   - `source` 字段的 commit 必须指向真实存在的提交，安装时宿主会按它拉取。
+3. 推送仓库与索引到 GitHub。若本机 git 直连不可用（代理/凭据问题），可用本仓库自带工具：
+
+   ```bash
+   GH_TOKEN=<token> node --use-system-ca scripts/push-via-api.mjs "release vX.Y.Z" package.json market-index.json <其余改动文件...>
+   ```
+
+   它按「blob → tree → commit → 更新 main」的顺序走 GitHub REST API，`GH_TOKEN` 需要仓库写权限（repo scope）。
+4. 用官方校验器复核索引（任一版本环境装有 `@deepseek-ai/dsh-plugin-market-index` 即可）：
+
+   ```js
+   const { parseMarketIndex } = require('@deepseek-ai/dsh-plugin-market-index');
+   parseMarketIndex(JSON.parse(fs.readFileSync('market-index.json', 'utf8')), 'https://raw.githubusercontent.com/GOUZI-6/dsh-model-group/main/market-index.json');
+   ```
+
+   抛错即格式不合法；通过则旧用户在「发现」里刷新即可看到新版本。
