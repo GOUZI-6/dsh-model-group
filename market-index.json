@@ -8,6 +8,18 @@
     "zh": "个人维护的 DSH 插件索引，目前收录模型来源选择插件。",
     "en": "A personally maintained DSH plugin index; currently ships the model-source picker."
   },
+  "metadata": {
+    "categories": {
+      "model": {
+        "title": {
+          "zh": "模型与对话",
+          "en": "Models & chat"
+        }
+      }
+    },
+    "labels": {},
+    "sortKeys": {}
+  },
   "plugins": [
     {
       "name": "dsh-model_group",
@@ -41,11 +53,11 @@
       "versions": [
         {
           "version": "2.0.1",
-          "publishTimestamp": 1796365153,
+          "publishTimestamp": 1796365203,
           "source": {
             "type": "git",
             "url": "https://github.com/GOUZI-6/dsh-model-group.git",
-            "commit": "28a2f7b3a3b13727e7478e904fc239f81bdafdb4"
+            "commit": "37036a6e72c8702e5cd5ea3ba1db4a2888888c41"
           },
           "engines": {
             "dsh": ">=0.2.2-0"
