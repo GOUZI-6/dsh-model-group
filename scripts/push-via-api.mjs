@@ -82,19 +82,22 @@ async function main() {
   console.log(`main = ${parentSha.slice(0, 10)} (${basename(parent.message.split('\n')[0])})`);
 
   // 2. One tree entry per file, layered on the parent tree so untouched files survive.
-  const entries = files.map((file) => {
+  //    The tree API has no encoding field — it stores `content` verbatim — so binary
+  //    files must go through the blobs API (which does accept encoding: base64) first.
+  const entries = [];
+  for (const file of files) {
     const path = toRepoPath(file);
     const ext = extname(path).toLowerCase();
     const raw = readFileSync(file);
-    const isBinary = BINARY_EXT.has(ext);
-    return {
-      path,
-      mode: '100644',
-      type: 'blob',
-      ...(isBinary ? { content: raw.toString('base64'), encoding: 'base64' } : { content: raw.toString('utf8') }),
-    };
-  });
-  for (const e of entries) console.log(`  ${e.encoding === 'base64' ? 'bin' : 'utf'}  ${e.path}  ${e.content.length}`);
+    if (BINARY_EXT.has(ext)) {
+      const blob = await api('/git/blobs', 'POST', { content: raw.toString('base64'), encoding: 'base64' });
+      entries.push({ path, mode: '100644', type: 'blob', sha: blob.sha });
+      console.log(`  bin  ${path}  ${raw.length}B`);
+    } else {
+      entries.push({ path, mode: '100644', type: 'blob', content: raw.toString('utf8') });
+      console.log(`  utf  ${path}  ${raw.length}B`);
+    }
+  }
 
   const tree = await api('/git/trees', 'POST', { base_tree: parent.tree.sha, tree: entries });
   console.log(`tree   = ${tree.sha.slice(0, 10)}`);
