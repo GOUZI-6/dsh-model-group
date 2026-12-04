@@ -1,77 +1,120 @@
-// Push files to GitHub via REST API (git http transport is broken in this sandbox).
-// Usage: GH_TOKEN=<token> node --use-system-ca .tmp-push-github.mjs <commit-message> <file1> <file2> ...
-// Strategy A: inline-content tree (works even on empty repo) -> commit -> ref.
-// Strategy B (fallback): per-file Contents API commits.
-const OWNER = 'GOUZI-6', REPO = 'dsh-model-group';
+#!/usr/bin/env node
+// Push files to GitHub through the REST API.
+//
+// Why this exists: git's HTTPS transport can fail in confined environments
+// (schannel: SEC_E_NO_CREDENTIALS) while the REST API still works over Node's fetch.
+// So maintainers get a fallback that needs no git credentials on disk.
+//
+// Usage:
+//   GH_TOKEN=<token> node --use-system-ca scripts/push-via-api.mjs "<commit message>" <file...>
+//
+// Behaviour:
+//   - builds ONE commit containing every listed file, on top of the current main
+//   - binary files are sent as base64, text files as utf8 (the tree API accepts both)
+//   - updates refs/heads/main to the new commit (force), so history stays linear
+//
+// Requires a token with the repo scope (write access to this repository).
+import { readFileSync } from 'node:fs';
+import { basename, extname, relative, resolve } from 'node:path';
+
+const OWNER = 'GOUZI-6';
+const REPO = 'dsh-model-group';
+const BRANCH = 'main';
 const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
+
+const BINARY_EXT = new Set(['.png', '.jpg', '.jpeg', '.webp', '.ico', '.gif', '.zip', '.gz', '.tgz']);
+
 const token = process.env.GH_TOKEN;
-if (!token) { console.error('NO_TOKEN'); process.exit(2); }
+if (!token) {
+  console.error('GH_TOKEN is not set. Create a token with the repo scope and pass it in the environment.');
+  process.exit(2);
+}
 
-const [msg, ...files] = process.argv.slice(2);
-if (!msg || files.length === 0) { console.error('usage: node push.mjs <msg> <files...>'); process.exit(2); }
+const [message, ...files] = process.argv.slice(2);
+if (!message || files.length === 0) {
+  console.error('usage: GH_TOKEN=<token> node scripts/push-via-api.mjs "<commit message>" <file...>');
+  process.exit(2);
+}
 
-const H = {
-  'Authorization': `Bearer ${token}`,
-  'Accept': 'application/vnd.github+json',
+const HEADERS = {
+  Authorization: `Bearer ${token}`,
+  Accept: 'application/vnd.github+json',
   'X-GitHub-Api-Version': '2022-11-28',
   'Content-Type': 'application/json',
-  'User-Agent': 'dsh-push-script',
+  'User-Agent': 'dsh-model-group-maintainer-tool',
 };
 
 async function api(path, method = 'GET', body) {
-  const res = await fetch(API + path, { method, headers: H, body: body ? JSON.stringify(body) : undefined });
+  const res = await fetch(API + path, {
+    method,
+    headers: HEADERS,
+    body: body === undefined ? undefined : JSON.stringify(body),
+    signal: AbortSignal.timeout(60_000),
+  });
   const text = await res.text();
-  let json = null; try { json = JSON.parse(text); } catch {}
+  let json = null;
+  try {
+    json = JSON.parse(text);
+  } catch {
+    /* non-JSON error page */
+  }
   if (!res.ok) {
-    const err = new Error(`API ${method} ${path} -> ${res.status}: ${text.slice(0, 300)}`);
-    err.status = res.status; throw err;
+    const err = new Error(`${method} ${path} -> ${res.status}: ${text.slice(0, 400)}`);
+    err.status = res.status;
+    throw err;
   }
   return json;
 }
 
-const fs = await import('node:fs');
-
-async function pushViaTree(msg, files) {
-  const entries = files.map((f) => ({
-    path: f.replace(/\\/g, '/'),
-    mode: '100644',
-    type: 'blob',
-    content: fs.readFileSync(f, 'utf8'),
-  }));
-  const tree = await api('/git/trees', 'POST', { tree: entries });
-  console.log('tree ok:', tree.sha.slice(0, 10));
-  const commit = await api('/git/commits', 'POST', { message: msg, tree: tree.sha, parents: [] });
-  console.log('commit ok:', commit.sha.slice(0, 10));
-  await api('/git/refs', 'POST', { ref: 'refs/heads/main', sha: commit.sha });
-  console.log('ref created: main ->', commit.sha.slice(0, 10));
-  return commit.sha;
-}
-
-async function pushViaContents(msg, files) {
-  let lastSha = null;
-  for (const f of files) {
-    const p = f.replace(/\\/g, '/');
-    const r = await api(`/contents/${p}`, 'PUT', {
-      message: `${msg} (${p})`,
-      content: fs.readFileSync(f).toString('base64'),
-      branch: 'main',
-    });
-    lastSha = r.commit.sha;
-    console.log('contents ok:', p, '->', lastSha.slice(0, 10));
+const toRepoPath = (file) => {
+  const rel = relative(process.cwd(), resolve(file)).replaceAll('\\', '/');
+  if (rel.startsWith('..')) {
+    throw new Error(`refusing to push ${file}: outside the repository working directory`);
   }
-  return lastSha;
-}
+  return rel;
+};
 
 async function main() {
-  let sha;
-  try {
-    sha = await pushViaTree(msg, files);
-    console.log('PUSH_DONE', sha, '(via tree)');
-  } catch (e) {
-    console.log('tree strategy failed:', e.message);
-    console.log('falling back to contents api...');
-    sha = await pushViaContents(msg, files);
-    console.log('PUSH_DONE', sha, '(via contents)');
-  }
+  // 1. Where is main right now?
+  const ref = await api(`/git/ref/heads/${BRANCH}`);
+  const parentSha = ref.object.sha;
+  const parent = await api(`/git/commits/${parentSha}`);
+  console.log(`main = ${parentSha.slice(0, 10)} (${basename(parent.message.split('\n')[0])})`);
+
+  // 2. One tree entry per file, layered on the parent tree so untouched files survive.
+  const entries = files.map((file) => {
+    const path = toRepoPath(file);
+    const ext = extname(path).toLowerCase();
+    const raw = readFileSync(file);
+    const isBinary = BINARY_EXT.has(ext);
+    return {
+      path,
+      mode: '100644',
+      type: 'blob',
+      ...(isBinary ? { content: raw.toString('base64'), encoding: 'base64' } : { content: raw.toString('utf8') }),
+    };
+  });
+  for (const e of entries) console.log(`  ${e.encoding === 'base64' ? 'bin' : 'utf'}  ${e.path}  ${e.content.length}`);
+
+  const tree = await api('/git/trees', 'POST', { base_tree: parent.tree.sha, tree: entries });
+  console.log(`tree   = ${tree.sha.slice(0, 10)}`);
+
+  // 3. Commit on top of the current main (never an orphan commit).
+  const commit = await api('/git/commits', 'POST', {
+    message,
+    tree: tree.sha,
+    parents: [parentSha],
+  });
+  console.log(`commit = ${commit.sha.slice(0, 10)}`);
+
+  // 4. Move main.
+  await api(`/git/refs/heads/${BRANCH}`, 'PATCH', { sha: commit.sha, force: true });
+  console.log(`main   -> ${commit.sha}`);
+  console.log(`\nPUSH_DONE ${commit.sha}`);
+  console.log(`https://github.com/${OWNER}/${REPO}/commit/${commit.sha}`);
 }
-main().catch((e) => { console.error('PUSH_FAIL:', e.message); process.exit(1); });
+
+main().catch((error) => {
+  console.error(`\nPUSH_FAIL ${error.message}`);
+  process.exit(1);
+});

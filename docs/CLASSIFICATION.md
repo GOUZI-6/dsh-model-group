@@ -1,7 +1,17 @@
 # 分类结果快照（本机实测）
 
 - 采集时间：`2026-11-30T08:50:08.304Z`（宿主本地时区 Asia/Shanghai 为 2026-11-30 16:50）
-- 采集方式：插件宿主半 `GET /model-source-picker/catalog` 现场读取宿主 `llm` 服务，无缓存、无硬编码
+- 采集方式：经 v1（`dsh-model-source-picker`）宿主半注册的 `GET /model-source-picker/catalog` 路由读取宿主 `llm` 服务。**该路由在 v2 已删除**（`index.js` 的 `apply()` 为空函数，`client.js` 全文不再引用 `model-source-picker`）。
+
+> **本文件是 v1 时期的历史快照，不是 v2 的运行时输出。**
+>
+> v2 的数据来源改为客户端每会话模型目录
+> `ctx.modelDirectories.directoryFor(sessionId).store` → `ModelDirectoryState.groups`，
+> 每次打开抽屉重新 `load()`，同样无缓存、无硬编码。
+>
+> 因此下面的「来源 → 模型」清单可能与你当前界面里看到的**不一致**——宿主增删
+> provider 或模型后，以抽屉里点「刷新列表」的结果为准。保留本文件的价值是留一份
+> 真实采集样本，用来佐证「分类来自宿主而非编造」。
 - 合计：**23 个接入来源 / 214 个可调用模型**
 - 未归类（`unresolved`）：**0 条**
 - 未启用的接入源（`dormant`）：**0 条**

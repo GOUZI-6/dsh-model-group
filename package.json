@@ -1,7 +1,7 @@
 {
   "name": "dsh-model_group",
-  "version": "2.0.0",
-  "description": "按接入来源分组浏览模型，选中即切换当前会话，并已并入官方模型选择菜单 / Group switchable models by access source and switch the session model on pick, integrated into the shipped model menu",
+  "version": "2.0.1",
+  "description": "Group callable models by access source in a drawer, and switch the current session model on pick.",
   "license": "MIT",
   "author": "GOUZI-6",
   "type": "module",
@@ -31,11 +31,12 @@
     "index.js",
     "client.js",
     "cordis.patch.yml",
-    "locale/zh.json",
-    "locale/en.json",
+    "locale",
     "docs",
     "icon.svg",
+    "icon.png",
     "README.md",
+    "README.en.md",
     "LICENSE"
   ],
   "engines": {

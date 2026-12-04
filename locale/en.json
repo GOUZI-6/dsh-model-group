@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Model sources",
-    "description": "Browse switchable models grouped by the access sources the host actually registers. The entry now lives inside the model selection menu: the first level lists sources only, picking one opens a right-side drawer with its models, and selecting a model switches the current session immediately.",
+    "description": "Browse switchable models grouped by the access sources the host actually registers. The entry now lives inside the model selection menu: the first level lists sources only, picking one opens a right-side drawer with its models, and selecting a model switches the current session immediately. Requires DSH 0.2.2 or later: 0.2.1 and earlier have no conversation.input.model.options subslot, so the entry would not appear at all.",
     "detail": "docs/DETAIL.md"
   }
 }
