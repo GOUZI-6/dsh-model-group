@@ -31,15 +31,17 @@
 
 ## 安装
 
-### 方式一：从 npm 安装
+### 方式一：从 npm 安装（2.0.0）
 
-本插件已发布到 npm，在终端执行（把 `desktop` 换成你实际使用的 profile 名）：
+npm 上当前发布的是 **2.0.0**，在终端执行（把 `desktop` 换成你实际使用的 profile 名）：
 
 ```bash
 dsh plugin --profile desktop add dsh-model_group
 ```
 
 这条命令会转发给 profile 目录下的 pnpm；DSH 官方目录收录的就是这个 npm 包（`source: npm`）。
+
+2.0.1 尚未发布到 npm（新增的 `icon.png`、`README.en.md`、`scripts/check.mjs` 只在仓库里），要装 2.0.1 请用 **方式三**。
 
 ### 方式二：通过插件市场索引（自建索引源）
 

@@ -33,15 +33,17 @@ The first level never lists individual models. The second level shows a search b
 
 ## Installation
 
-### Option 1: from npm
+### Option 1: from npm (2.0.0)
 
-Already published to npm. From a terminal (replace `desktop` with your profile name):
+npm carries **2.0.0** right now. From a terminal (replace `desktop` with your profile name):
 
 ```bash
 dsh plugin --profile desktop add dsh-model_group
 ```
 
 This forwards to pnpm inside the profile directory. The official DSH catalogue indexes this npm package (`source: npm`).
+
+2.0.1 is not on npm yet — the new `icon.png`, `README.en.md` and `scripts/check.mjs` live only in the repository. Use **Option 3** to get 2.0.1.
 
 ### Option 2: via a plugin market index (self-hosted index source)
 
