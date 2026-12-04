@@ -117,7 +117,7 @@ See [docs/DETAIL.md](docs/DETAIL.md) for implementation details; [docs/CLASSIFIC
 | `docs/CLASSIFICATION.md` | Real "source → model" snapshot captured on this machine (historical, v1 era) |
 | `scripts/check.mjs` | Self-check: index format, version consistency, file completeness |
 | `scripts/push-via-api.mjs` | Maintainer tool: push commits through the GitHub API (fallback when local git transport is broken) |
-| `.github/workflows/ci.yml` | CI: runs `scripts/check.mjs` on every push and pull request |
+| `.github/workflows/ci.yml` | CI: runs `scripts/check.mjs` on every push and pull request (**local only** — pushing a workflow needs a token with the `workflow` scope, which the current one lacks) |
 
 ## Maintainers: publishing a new version
 

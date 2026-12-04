@@ -114,7 +114,7 @@ https://raw.githubusercontent.com/GOUZI-6/dsh-model-group/main/market-index.json
 | `docs/DETAIL.md` | 实现细节、API 依据、边界 |
 | `docs/CLASSIFICATION.md` | v1 时期真实采集的「来源 → 模型」分类清单（历史快照） |
 | `scripts/push-via-api.mjs` | 维护者工具：经 GitHub Contents API 推送提交（本机 git 直连不可用时的替代方案） |
-| `.github/workflows/ci.yml` | CI：校验索引格式、版本一致性与文件完整性 |
+| `.github/workflows/ci.yml` | CI：校验索引格式、版本一致性与文件完整性（**目前只在本地**，推送到 GitHub 需要 token 具备 `workflow` scope，现有 token 没有） |
 
 ## 维护者：发布新版本
 
