@@ -5,20 +5,8 @@
     "en": "GOUZI's DSH plugin index"
   },
   "description": {
-    "zh": "个人维护的 DSH 插件合集，目前收录模型来源选择插件。",
-    "en": "A personally maintained collection of DSH plugins; currently ships the model-source picker."
-  },
-  "metadata": {
-    "categories": {
-      "model": {
-        "title": {
-          "zh": "模型与对话",
-          "en": "Models & chat"
-        }
-      }
-    },
-    "labels": {},
-    "sortKeys": {}
+    "zh": "个人维护的 DSH 插件索引，目前收录模型来源选择插件。",
+    "en": "A personally maintained DSH plugin index; currently ships the model-source picker."
   },
   "plugins": [
     {
@@ -28,10 +16,10 @@
         "en": "Model sources"
       },
       "description": {
-        "zh": "按接入来源分组浏览当前可切换的模型：第一层只列来源，点击以抽屉展开该来源下的模型，选中即切换当前会话；入口在官方模型选择菜单内。",
-        "en": "Browse switchable models grouped by access source: the first level lists sources only, clicking one opens a drawer with its models, and picking a model switches the current session instantly. The entry lives inside the shipped model menu."
+        "zh": "按接入来源分组浏览当前可切换的模型：第一层只列来源，点击以抽屉展开该来源下的模型，选中即切换当前会话；入口在官方模型选择菜单内。需要 DSH 0.2.2 及以上。",
+        "en": "Browse switchable models grouped by access source: the first level lists sources only, clicking one opens a drawer with its models, and picking a model switches the current session instantly. The entry lives inside the shipped model menu. Requires DSH 0.2.2 or later."
       },
-      "icon": "https://raw.githubusercontent.com/GOUZI-6/dsh-model-group/main/icon.svg",
+      "icon": "https://raw.githubusercontent.com/GOUZI-6/dsh-model-group/main/icon.png",
       "author": "GOUZI-6",
       "homepage": "https://github.com/GOUZI-6/dsh-model-group#readme",
       "repository": {
@@ -52,12 +40,12 @@
       },
       "versions": [
         {
-          "version": "2.0.0",
-          "publishTimestamp": 1796092536,
+          "version": "2.0.1",
+          "publishTimestamp": 1796365153,
           "source": {
             "type": "git",
             "url": "https://github.com/GOUZI-6/dsh-model-group.git",
-            "commit": "14a4157bf81249bfcadb31146bfbb75200782059"
+            "commit": "28a2f7b3a3b13727e7478e904fc239f81bdafdb4"
           },
           "engines": {
             "dsh": ">=0.2.2-0"
