@@ -31,7 +31,7 @@
         "zh": "按接入来源分组浏览当前可切换的模型：第一层只列来源，点击以抽屉展开该来源下的模型，选中即切换当前会话；入口在官方模型选择菜单内。需要 DSH 0.2.2 及以上。",
         "en": "Browse switchable models grouped by access source: the first level lists sources only, clicking one opens a drawer with its models, and picking a model switches the current session instantly. The entry lives inside the shipped model menu. Requires DSH 0.2.2 or later."
       },
-      "icon": "https://raw.githubusercontent.com/GOUZI-6/dsh-model-group/37036a6e72c8702e5cd5ea3ba1db4a2888888c41/icon.png",
+      "icon": "https://raw.githubusercontent.com/GOUZI-6/dsh-model-group/f38a53af7b490229ac0dd57a40242f011d3d39bd/icon.png",
       "author": "GOUZI-6",
       "homepage": "https://github.com/GOUZI-6/dsh-model-group#readme",
       "repository": {
