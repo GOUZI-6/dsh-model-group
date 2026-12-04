@@ -53,11 +53,11 @@
       "versions": [
         {
           "version": "2.0.1",
-          "publishTimestamp": 1796365203,
+          "publishTimestamp": 1796365570,
           "source": {
             "type": "git",
             "url": "https://github.com/GOUZI-6/dsh-model-group.git",
-            "commit": "37036a6e72c8702e5cd5ea3ba1db4a2888888c41"
+            "commit": "f38a53af7b490229ac0dd57a40242f011d3d39bd"
           },
           "engines": {
             "dsh": ">=0.2.2-0"
